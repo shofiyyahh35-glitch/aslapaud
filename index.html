@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASLA PAUD Islamic School — Membentuk Generasi Rabbani</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mint:#BFE8D9;
+    --mint-deep:#7FCBB0;
+    --mustard:#F5B942;
+    --mustard-deep:#E39F1F;
+    --sky:#AEE0EE;
+    --sky-deep:#7FCBE0;
+    --cream:#FDF8EE;
+    --teal-deep:#1E5A50;
+    --coral:#FF8A73;
+    --ink:#274A42;
+  }
+  *{font-family:'Nunito',sans-serif;}
+  h1,h2,h3,.display{font-family:'Baloo 2',sans-serif;}
+  body{background:var(--cream); color:var(--ink);}
+  .scallop{
+    position:relative;
+  }
+  .scallop::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-1px; height:36px;
+    background-image: radial-gradient(circle at 20px 0, transparent 18px, var(--cream) 19px);
+    background-size: 40px 36px;
+    background-repeat: repeat-x;
+  }
+  .btn-pop{ transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease; }
+  .btn-pop:hover{ transform: translateY(-4px) scale(1.03); box-shadow: 0 10px 22px rgba(0,0,0,0.15); }
+  .card-pop{ transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease; }
+  .card-pop:hover{ transform: translateY(-8px) rotate(-1deg); box-shadow: 0 18px 34px rgba(30,90,80,0.18); }
+  .doodle{ animation: float 5s ease-in-out infinite; }
+  .doodle2{ animation: float 6s ease-in-out infinite .8s; }
+  .doodle3{ animation: float 4.5s ease-in-out infinite 1.4s; }
+  @keyframes float{ 0%,100%{transform: translateY(0) rotate(0deg);} 50%{transform: translateY(-14px) rotate(6deg);} }
+  .fade-up{ opacity:0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .fade-up.in{ opacity:1; transform: translateY(0); }
+  .nav-link{ position:relative; }
+  .nav-link::after{ content:""; position:absolute; left:0; bottom:-4px; width:0; height:3px; border-radius:3px; background:var(--coral); transition:width .25s ease; }
+  .nav-link:hover::after{ width:100%; }
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-thumb{ background:var(--mint-deep); border-radius:10px; }
+  .testi-track{ transition: transform .5s cubic-bezier(.65,0,.35,1); }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- ============ TOP BAR ============ -->
+<div class="hidden md:block" style="background:var(--teal-deep); color:#EAF7F1;">
+  <div class="max-w-7xl mx-auto px-6 py-2 flex justify-between items-center text-sm font-semibold">
+    <p>🕌 Jl. Melati Indah No. 12, Kota Harmoni — Menerima Santri Baru TP 2026/2027</p>
+    <div class="flex items-center gap-5">
+      <span>📞 0812-3456-7890</span>
+      <span>✉️ info@aslapaud.sch.id</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-mint-100 shadow-sm">
+  <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style="background:var(--mint);">🌙</div>
+      <div>
+        <p class="display font-extrabold text-lg leading-tight" style="color:var(--teal-deep);">ASLA PAUD</p>
+        <p class="text-xs font-bold tracking-wide" style="color:var(--mustard-deep);">ISLAMIC SCHOOL</p>
+      </div>
+    </div>
+    <ul class="hidden lg:flex items-center gap-8 font-bold text-sm" style="color:var(--ink);">
+      <li><a href="#beranda" class="nav-link">Beranda</a></li>
+      <li><a href="#profil" class="nav-link">Profil</a></li>
+      <li><a href="#kurikulum" class="nav-link">Kurikulum Islami</a></li>
+      <li><a href="#galeri" class="nav-link">Galeri</a></li>
+      <li><a href="#biaya" class="nav-link">Biaya & Pendaftaran</a></li>
+      <li><a href="#kontak" class="nav-link">Kontak</a></li>
+    </ul>
+    <a href="#daftar" class="btn-pop hidden md:inline-block font-extrabold text-sm px-6 py-3 rounded-full" style="background:var(--coral); color:white;">Daftar Sekarang</a>
+    <button id="burger" class="lg:hidden text-3xl" style="color:var(--teal-deep);">☰</button>
+  </nav>
+  <div id="mobileMenu" class="hidden lg:hidden bg-white border-t px-6 py-4 flex flex-col gap-4 font-bold text-sm">
+    <a href="#beranda">Beranda</a>
+    <a href="#profil">Profil</a>
+    <a href="#kurikulum">Kurikulum Islami</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#biaya">Biaya & Pendaftaran</a>
+    <a href="#kontak">Kontak</a>
+    <a href="#daftar" class="text-center py-3 rounded-full text-white" style="background:var(--coral);">Daftar Sekarang</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="beranda" class="scallop relative overflow-hidden" style="background:linear-gradient(160deg, var(--mint) 0%, var(--sky) 100%);">
+  <span class="doodle absolute top-10 left-8 text-4xl">⭐</span>
+  <span class="doodle2 absolute top-24 right-16 text-5xl">🌙</span>
+  <span class="doodle3 absolute bottom-24 left-1/3 text-3xl">✨</span>
+
+  <div class="max-w-7xl mx-auto px-6 pt-16 pb-28 grid lg:grid-cols-2 gap-10 items-center relative z-10">
+    <div class="fade-up">
+      <span class="inline-block px-4 py-1.5 rounded-full font-extrabold text-xs mb-5" style="background:var(--mustard); color:var(--teal-deep);">✨ PAUD & TK Islami Terpadu</span>
+      <h1 class="display text-4xl md:text-5xl font-extrabold leading-tight mb-5" style="color:var(--teal-deep);">
+        Membentuk Generasi Rabbani yang Cerdas, Kreatif, dan Berakhlak Mulia
+      </h1>
+      <p class="text-base md:text-lg mb-8 max-w-lg font-semibold" style="color:#3E6B62;">
+        ASLA PAUD memadukan kurikulum nasional dengan nilai-nilai Islam, dibalut suasana belajar yang hangat, ceria, dan penuh cinta untuk si kecil.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#kurikulum" class="btn-pop font-extrabold px-7 py-3.5 rounded-full text-white shadow-lg" style="background:var(--teal-deep);">Eksplor Program</a>
+        <a href="#kontak" class="btn-pop font-extrabold px-7 py-3.5 rounded-full" style="background:white; color:var(--teal-deep); border:2px solid var(--teal-deep);">Hubungi Kami</a>
+      </div>
+      <div class="flex gap-8 mt-10">
+        <div><p class="display text-2xl font-extrabold" style="color:var(--coral);">500+</p><p class="text-xs font-bold">Santri Aktif</p></div>
+        <div><p class="display text-2xl font-extrabold" style="color:var(--coral);">15+</p><p class="text-xs font-bold">Tahun Pengalaman</p></div>
+        <div><p class="display text-2xl font-extrabold" style="color:var(--coral);">30+</p><p class="text-xs font-bold">Guru Bersertifikat</p></div>
+      </div>
+    </div>
+    <div class="relative fade-up">
+      <div class="rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white rotate-2">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80" alt="Anak-anak belajar ceria" class="w-full h-[420px] object-cover">
+      </div>
+      <div class="absolute -bottom-6 -left-6 rounded-[2rem] overflow-hidden shadow-xl border-6 border-white w-40 h-40 -rotate-6 hidden sm:block" style="border-width:6px;">
+        <img src="https://images.unsplash.com/photo-1587616211892-c3a4bea9cfe6?w=400&q=80" alt="Anak tersenyum" class="w-full h-full object-cover">
+      </div>
+      <div class="absolute -top-6 -right-4 w-24 h-24 rounded-full flex items-center justify-center shadow-xl text-3xl" style="background:var(--mustard);">📖</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAM UNGGULAN ============ -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+  <div class="text-center mb-14 fade-up">
+    <span class="font-extrabold text-sm" style="color:var(--mustard-deep);">PROGRAM UNGGULAN</span>
+    <h2 class="display text-3xl md:text-4xl font-extrabold mt-2" style="color:var(--teal-deep);">Belajar Sambil Bermain, Tumbuh dengan Iman</h2>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="card-pop rounded-[2rem] p-7 text-white" style="background:var(--mint-deep);">
+      <div class="w-14 h-14 rounded-2xl bg-white/25 flex items-center justify-center text-3xl mb-5">📿</div>
+      <h3 class="display font-extrabold text-lg mb-2">Tahfidz Junior</h3>
+      <p class="text-sm font-semibold opacity-95">Menghafal juz 'Amma dengan metode talaqqi yang menyenangkan sesuai usia.</p>
+    </div>
+    <div class="card-pop rounded-[2rem] p-7 text-white" style="background:var(--coral);">
+      <div class="w-14 h-14 rounded-2xl bg-white/25 flex items-center justify-center text-3xl mb-5">🤲</div>
+      <h3 class="display font-extrabold text-lg mb-2">Islamic Character Building</h3>
+      <p class="text-sm font-semibold opacity-95">Pembiasaan akhlak, adab, dan kisah teladan Nabi dalam kegiatan harian.</p>
+    </div>
+    <div class="card-pop rounded-[2rem] p-7" style="background:var(--mustard); color:var(--teal-deep);">
+      <div class="w-14 h-14 rounded-2xl bg-white/40 flex items-center justify-center text-3xl mb-5">🔬</div>
+      <h3 class="display font-extrabold text-lg mb-2">Fun Science & Math</h3>
+      <p class="text-sm font-semibold opacity-90">Eksperimen sederhana dan logika angka lewat permainan interaktif.</p>
+    </div>
+    <div class="card-pop rounded-[2rem] p-7 text-white" style="background:var(--sky-deep);">
+      <div class="w-14 h-14 rounded-2xl bg-white/25 flex items-center justify-center text-3xl mb-5">🎨</div>
+      <h3 class="display font-extrabold text-lg mb-2">Kelas Kreativitas & Motorik</h3>
+      <p class="text-sm font-semibold opacity-95">Seni, mewarnai, dan aktivitas motorik untuk melatih fokus dan imajinasi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANNER TENGAH ============ -->
+<section class="max-w-7xl mx-auto px-6 mb-20">
+  <div class="rounded-[2.5rem] px-8 py-10 md:px-14 md:py-12 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden" style="background:var(--teal-deep);">
+    <span class="absolute top-4 left-10 text-3xl opacity-40">✨</span>
+    <span class="absolute bottom-4 right-24 text-3xl opacity-40">🌙</span>
+    <div class="text-center md:text-left">
+      <h3 class="display text-2xl md:text-3xl font-extrabold text-white mb-1">Kunjungi Open House & Trial Class Gratis!</h3>
+      <p class="text-sm font-semibold" style="color:#BFE8D9;">Ajak si kecil merasakan langsung serunya belajar di ASLA PAUD.</p>
+    </div>
+    <a href="#daftar" class="btn-pop font-extrabold px-8 py-3.5 rounded-full whitespace-nowrap" style="background:var(--mustard); color:var(--teal-deep);">Daftar Trial</a>
+  </div>
+</section>
+
+<!-- ============ FASILITAS ============ -->
+<section id="profil" class="py-20" style="background:linear-gradient(180deg, white, var(--mint) 120%);">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14 fade-up">
+      <span class="font-extrabold text-sm" style="color:var(--mustard-deep);">FASILITAS & AKTIVITAS</span>
+      <h2 class="display text-3xl md:text-4xl font-extrabold mt-2" style="color:var(--teal-deep);">Lingkungan Belajar yang Aman dan Menyenangkan</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-7">
+      <div class="card-pop bg-white rounded-[2rem] p-8 text-center shadow-md">
+        <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl mb-5" style="background:var(--mint);">🏫</div>
+        <h3 class="display font-extrabold text-lg mb-2" style="color:var(--teal-deep);">Gedung Ramah Anak</h3>
+        <p class="text-sm font-semibold text-gray-500">Ruang kelas berwarna ceria, aman, dan didesain khusus untuk kenyamanan anak usia dini.</p>
+      </div>
+      <div class="card-pop bg-white rounded-[2rem] p-8 text-center shadow-md">
+        <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl mb-5" style="background:var(--mustard);">🛝</div>
+        <h3 class="display font-extrabold text-lg mb-2" style="color:var(--teal-deep);">Playground Outdoor & Indoor</h3>
+        <p class="text-sm font-semibold text-gray-500">Area bermain luas untuk mengasah motorik kasar sekaligus bersosialisasi dengan teman.</p>
+      </div>
+      <div class="card-pop bg-white rounded-[2rem] p-8 text-center shadow-md">
+        <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl mb-5" style="background:var(--sky);">🕋</div>
+        <h3 class="display font-extrabold text-lg mb-2" style="color:var(--teal-deep);">Pembiasaan Ibadah Harian</h3>
+        <p class="text-sm font-semibold text-gray-500">Praktik sholat dhuha, doa harian, dan adab makan ditanamkan sejak dini.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION PROMO PENDAFTARAN (SPLIT) ============ -->
+<section id="biaya" class="grid md:grid-cols-2">
+  <div class="px-8 py-16 md:py-24 md:px-14 flex flex-col justify-center" style="background:var(--mustard);">
+    <span class="font-extrabold text-sm mb-3" style="color:var(--teal-deep);">🎉 PROMO TERBATAS</span>
+    <h2 class="display text-3xl md:text-4xl font-extrabold mb-4" style="color:var(--teal-deep);">Pendaftaran Gelombang 1 — Diskon Uang Pangkal hingga 30%!</h2>
+    <p class="font-semibold mb-8" style="color:#4A3B12;">Kuota terbatas untuk Tahun Pelajaran 2026/2027. Segera amankan tempat si kecil sebelum kuota penuh.</p>
+    <a href="#daftar" class="btn-pop inline-block w-fit font-extrabold px-8 py-3.5 rounded-full text-white shadow-lg" style="background:var(--teal-deep);">Ambil Kuota Sekarang</a>
+  </div>
+  <div class="relative overflow-hidden min-h-[320px]" style="background:var(--coral);">
+    <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=900&q=80" alt="Anak-anak ceria" class="w-full h-full object-cover">
+  </div>
+</section>
+
+<!-- ============ TESTIMONI ============ -->
+<section id="galeri" class="py-20 max-w-4xl mx-auto px-6 text-center">
+  <span class="font-extrabold text-sm" style="color:var(--mustard-deep);">KATA ORANG TUA</span>
+  <h2 class="display text-3xl md:text-4xl font-extrabold mt-2 mb-12" style="color:var(--teal-deep);">Dipercaya Para Orang Tua</h2>
+
+  <div class="relative overflow-hidden">
+    <div id="testiTrack" class="testi-track flex">
+      <div class="min-w-full px-4">
+        <div class="bg-white rounded-[2rem] p-10 shadow-md">
+          <p class="font-semibold text-lg italic mb-6" style="color:var(--ink);">"Anak saya jadi lebih rajin sholat dan hafal banyak doa sejak sekolah di ASLA. Gurunya sabar dan penuh kasih sayang."</p>
+          <div class="flex items-center justify-center gap-3">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80" class="w-12 h-12 rounded-full object-cover" alt="Bunda Aisyah">
+            <div class="text-left">
+              <p class="font-extrabold" style="color:var(--teal-deep);">Bunda Aisyah</p>
+              <p class="text-xs font-semibold text-gray-500">Wali Murid Kelas TK A</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="min-w-full px-4">
+        <div class="bg-white rounded-[2rem] p-10 shadow-md">
+          <p class="font-semibold text-lg italic mb-6" style="color:var(--ink);">"Fasilitasnya lengkap dan suasananya hangat. Anak saya selalu semangat berangkat sekolah setiap pagi."</p>
+          <div class="flex items-center justify-center gap-3">
+            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=100&q=80" class="w-12 h-12 rounded-full object-cover" alt="Ayah Fadhil">
+            <div class="text-left">
+              <p class="font-extrabold" style="color:var(--teal-deep);">Ayah Fadhil</p>
+              <p class="text-xs font-semibold text-gray-500">Wali Murid Kelas PAUD</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="min-w-full px-4">
+        <div class="bg-white rounded-[2rem] p-10 shadow-md">
+          <p class="font-semibold text-lg italic mb-6" style="color:var(--ink);">"Program tahfidznya luar biasa, anak saya sudah hafal 3 surat pendek dalam satu semester. Terima kasih ASLA!"</p>
+          <div class="flex items-center justify-center gap-3">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" class="w-12 h-12 rounded-full object-cover" alt="Bunda Salsabila">
+            <div class="text-left">
+              <p class="font-extrabold" style="color:var(--teal-deep);">Bunda Salsabila</p>
+              <p class="text-xs font-semibold text-gray-500">Wali Murid Kelas TK B</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-center gap-2 mt-6" id="testiDots"></div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL / DAFTAR ============ -->
+<section id="daftar" class="max-w-7xl mx-auto px-6 mb-20">
+  <div class="rounded-[2.5rem] p-10 md:p-14 text-center" style="background:var(--sky);">
+    <h2 class="display text-2xl md:text-3xl font-extrabold mb-3" style="color:var(--teal-deep);">Siap Menyambut Si Kecil di ASLA PAUD?</h2>
+    <p class="font-semibold mb-8" style="color:#2E5B52;">Isi formulir pendaftaran sekarang dan jadilah bagian dari keluarga besar ASLA.</p>
+    <a href="#kontak" class="btn-pop inline-block font-extrabold px-9 py-4 rounded-full text-white shadow-lg" style="background:var(--coral);">Daftar Sekarang</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="kontak" style="background:var(--teal-deep); color:#DCEFEA;">
+  <div class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-4 gap-10">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-full flex items-center justify-center text-xl" style="background:var(--mint);">🌙</div>
+        <p class="display font-extrabold text-lg text-white">ASLA PAUD</p>
+      </div>
+      <p class="text-sm font-semibold opacity-80">Jl. Melati Indah No. 12, Kel. Harmoni, Kota Harmoni, 12345</p>
+      <p class="text-sm font-semibold opacity-80 mt-2">📞 0812-3456-7890</p>
+      <p class="text-sm font-semibold opacity-80">✉️ info@aslapaud.sch.id</p>
+    </div>
+    <div>
+      <p class="font-extrabold text-white mb-4">Navigasi</p>
+      <ul class="space-y-2 text-sm font-semibold opacity-80">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#kurikulum">Kurikulum Islami</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-extrabold text-white mb-4">Layanan</p>
+      <ul class="space-y-2 text-sm font-semibold opacity-80">
+        <li><a href="#biaya">Biaya & Pendaftaran</a></li>
+        <li><a href="#daftar">Trial Class Gratis</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-extrabold text-white mb-4">Ikuti Kami</p>
+      <div class="flex gap-3">
+        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center btn-pop" style="background:var(--coral);">📷</a>
+        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center btn-pop" style="background:var(--mustard);">▶️</a>
+        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center btn-pop" style="background:var(--mint-deep);">💬</a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-5 text-center text-xs font-semibold opacity-70">
+    © 2026 ASLA PAUD Islamic School. Seluruh hak cipta dilindungi.
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Testimonial carousel
+  const track = document.getElementById('testiTrack');
+  const dotsWrap = document.getElementById('testiDots');
+  const slides = track.children.length;
+  let current = 0;
+  for(let i=0;i<slides;i++){
+    const dot = document.createElement('button');
+    dot.className = 'w-2.5 h-2.5 rounded-full transition-all';
+    dot.style.background = i===0 ? 'var(--coral)' : '#CBD5D1';
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  }
+  function goTo(i){
+    current = i;
+    track.style.transform = `translateX(-${i*100}%)`;
+    [...dotsWrap.children].forEach((d,idx)=> d.style.background = idx===i ? 'var(--coral)' : '#CBD5D1');
+  }
+  setInterval(()=> goTo((current+1)%slides), 5000);
+</script>
+</body>
+</html>
